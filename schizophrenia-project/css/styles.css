@@ -490,3 +490,13 @@ footer a:hover { color: var(--text); }
 .beta-who b { font-weight: 600; }
 .beta-who span { color: var(--text-2); font-size: 15px; }
 @media (max-width: 900px) { .beta { grid-template-columns: 1fr; } }
+
+/* ---------- Language switch (trailing item in the top nav) ---------- */
+.lang-switch {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px;
+  padding: 8px 12px; margin-left: 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  letter-spacing: .06em; text-decoration: none; color: var(--text-2); border: 1px solid var(--line);
+  transition: color .2s, border-color .2s;
+}
+.lang-switch:hover { color: var(--text); border-color: rgba(168,155,255,.5); }
+
