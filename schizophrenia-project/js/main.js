@@ -1,4 +1,4 @@
-// A Schizophrenia Project — site interactions
+// Between Voices — site interactions
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
