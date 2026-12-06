@@ -24,62 +24,105 @@
   /* ---------- Story demo ---------- */
   // Text and voices taken from the opening of the first story.
   const scenes = {
-    winterMorning: {
-      lines: [
-        "It's ten in the morning, and it's still dark. In winter here, the sun barely bothers to rise.",
-        "You've been awake for hours, listening.",
-        "There are two kinds of voices. The Lanterns are soft and strange, like visitors from very far away. They give advice. Sometimes it's even good advice.",
-        "The others don't have a name. You call them the dark ones. When they come, the room gets smaller.",
-        "A knock at the door. Elin, your home support worker, right on time.",
+    "winterMorning": {
+      "lines": [
+        "It’s ten in the morning, and it’s still dark. This far north, in December, the sun barely bothers to rise.",
+        "You’ve been awake for hours, listening.",
+        "You hear two kinds of voices. You call the kind ones the friendly aliens, because that’s what they sound like: polite visitors from somewhere very far away. When you’re lost, they give advice. Sometimes it’s even good advice.",
+        "The others are the devils. They don’t come every day. But when they do, you know they’re going to make you ill. This week, they’ve come every day.",
+        "A knock at the door. Elin, your home support worker, right on time."
       ],
-      voices: [
-        { text: 'Good morning. Get up slowly.', after: 2, tone: 'kind' },
-        { text: "Don't open it.", after: 3, tone: 'cruel' },
-        { text: "She's writing everything down about you.", after: 4, tone: 'cruel' },
+      "voices": [
+        {
+          "text": "Good morning. Get up slowly.",
+          "after": 2,
+          "tone": "kind"
+        },
+        {
+          "text": "Stay in bed. Stay in the dark.",
+          "after": 3,
+          "tone": "cruel"
+        },
+        {
+          "text": "Don’t open the door.",
+          "after": 4,
+          "tone": "cruel"
+        }
       ],
-      choices: [
-        { text: 'Let Elin in', to: 'elinVisit', noise: -10 },
-        { text: 'Ask the Lanterns what to do', to: 'askLanterns' },
-        { text: 'Do what the dark ones say: hide until she leaves', to: 'hide', noise: 10, voice: true },
-      ],
+      "choices": [
+        {
+          "text": "Let Elin in",
+          "to": "elinVisit",
+          "noise": -10
+        },
+        {
+          "text": "Ask the friendly aliens what to do",
+          "to": "askAliens"
+        },
+        {
+          "text": "Stay under the covers until she leaves",
+          "to": "hide",
+          "noise": 10
+        }
+      ]
     },
-    elinVisit: {
-      lines: [
-        "Elin stamps snow off her boots and switches on the lamp like it's the most normal thing in the world. For her, it is.",
-        'She hands you your pills and a glass of water, and chats about the weather while you take them.',
-        '“Come with me to the shop? Fresh air. Ten minutes.”',
+    "elinVisit": {
+      "lines": [
+        "Elin stamps the snow off her boots and switches on the lamp as if it’s the most normal thing in the world. For her, it is.",
+        "She hands you your tablets and a glass of water, and talks about the weather while you take them. The weather here is always worth talking about.",
+        "“Come to the shop with me? Fresh air. Ten minutes.”",
+        "You don’t want to, really. But you put your coat on anyway, over your pyjamas."
       ],
-      voices: [
-        { text: "She's kind. You can trust her.", after: 1, tone: 'kind' },
-        { text: 'Poison.', after: 1, tone: 'cruel' },
+      "voices": [
+        {
+          "text": "She is kind. You can trust her.",
+          "after": 1,
+          "tone": "kind"
+        }
       ],
-      end: 'Small, steady routines often help more than big conversations. The rest of the winter is waiting in the app.',
+      "end": "The preview ends here."
     },
-    askLanterns: {
-      lines: [
-        '“What should I do?” you whisper.',
-        'The Lanterns hum and flicker, conferring somewhere just behind your left ear.',
-        '“Open the door,” they say at last. “She\'s on your side.”',
+    "askAliens": {
+      "lines": [
+        "“What should I do?” you whisper.",
+        "The friendly aliens confer somewhere just behind your left ear. They always take their time. They’re very formal about it.",
+        "Elin knocks again. You get up."
       ],
-      voices: [
-        { text: 'Open the door.', after: 2, tone: 'kind' },
-        { text: "They're lying to you. Everyone lies.", after: 2, tone: 'cruel' },
+      "voices": [
+        {
+          "text": "Open the door. She is on your side.",
+          "after": 1,
+          "tone": "kind"
+        },
+        {
+          "text": "Don’t open the door.",
+          "after": 2,
+          "tone": "cruel"
+        }
       ],
-      end: 'Not every voice is cruel. Some keep you going. The rest of the winter is waiting in the app.',
+      "choices": [
+        {
+          "text": "Let Elin in",
+          "to": "elinVisit"
+        }
+      ]
     },
-    hide: {
-      lines: [
-        'You pull the blanket over your head and hold still.',
-        'Elin knocks again and calls your name, gently. Then her footsteps go back down the stairs.',
-        'A text arrives: “I\'ll try again after lunch. Take your medicine. You matter.”',
-        "The dark ones are pleased. They say you've won. It doesn't feel like winning.",
+    "hide": {
+      "lines": [
+        "You pull the duvet over your head and hold still.",
+        "Elin knocks again and calls your name, gently. Then her footsteps go back down the stairs.",
+        "A text arrives: “I’ll try again after lunch. Take your tablets. You matter.”",
+        "The devils are pleased. They say you’ve won. It doesn’t feel like winning."
       ],
-      voices: [
-        { text: 'Good. Stay here.', after: 0, tone: 'cruel' },
-        { text: 'Nobody needs to see you.', after: 2, tone: 'cruel' },
+      "voices": [
+        {
+          "text": "Good. Stay here.",
+          "after": 0,
+          "tone": "cruel"
+        }
       ],
-      end: "Elin doesn't force the door. She comes back later. Persistence without pressure keeps trust intact. The rest of the winter is waiting in the app.",
-    },
+      "end": "The preview ends here."
+    }
   };
 
   const demo = document.getElementById('demo');

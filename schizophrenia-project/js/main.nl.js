@@ -24,62 +24,105 @@
   /* ---------- Story demo ---------- */
   // Tekst en stemmen uit het begin van het eerste verhaal.
   const scenes = {
-    winterMorning: {
-      lines: [
-        "Het is tien uur 's ochtends en het is nog donker. In de winter hier komt de zon amper op.",
+    "winterMorning": {
+      "lines": [
+        "Het is tien uur ’s ochtends en nog steeds donker. Zo ver in het noorden, in december, doet de zon nauwelijks moeite om op te komen.",
         "Je bent al uren wakker en luistert.",
-        "Er zijn twee soorten stemmen. De Lanterns zijn zacht en vreemd, als bezoekers van ver weg. Ze geven advies. Soms is het zelfs goed advies.",
-        "De anderen hebben geen naam. Je noemt ze de donkere. Als ze komen, wordt de kamer kleiner.",
-        "Er wordt op de deur geklopt. Elin, je thuiszorgmedewerker, precies op tijd.",
+        "Je hoort twee soorten stemmen. De aardige noem je de vriendelijke aliens, want zo klinken ze: beleefde bezoekers van heel ver weg. Als je de weg kwijt bent, geven ze advies. Soms is het zelfs goed advies.",
+        "De andere zijn de duivels. Ze komen niet elke dag. Maar als ze komen, weet je dat ze je ziek gaan maken. Deze week zijn ze elke dag gekomen.",
+        "Er wordt geklopt. Elin, je woonbegeleider, precies op tijd."
       ],
-      voices: [
-        { text: 'Goedemorgen. Sta rustig op.', after: 2, tone: 'kind' },
-        { text: "Doe niet open.", after: 3, tone: 'cruel' },
-        { text: "Ze schrijft alles over je op.", after: 4, tone: 'cruel' },
+      "voices": [
+        {
+          "text": "Goedemorgen. Sta rustig op.",
+          "after": 2,
+          "tone": "kind"
+        },
+        {
+          "text": "Blijf in bed. Blijf in het donker.",
+          "after": 3,
+          "tone": "cruel"
+        },
+        {
+          "text": "Doe de deur niet open.",
+          "after": 4,
+          "tone": "cruel"
+        }
       ],
-      choices: [
-        { text: 'Laat Elin binnen', to: 'elinVisit', noise: -10 },
-        { text: 'Vraag de Lanterns wat je moet doen', to: 'askLanterns' },
-        { text: 'Doe wat de donkere zeggen: verstop je tot ze weg is', to: 'hide', noise: 10, voice: true },
-      ],
+      "choices": [
+        {
+          "text": "Laat Elin binnen",
+          "to": "elinVisit",
+          "noise": -10
+        },
+        {
+          "text": "Vraag de vriendelijke aliens wat je moet doen",
+          "to": "askAliens"
+        },
+        {
+          "text": "Blijf onder de dekens tot ze weg is",
+          "to": "hide",
+          "noise": 10
+        }
+      ]
     },
-    elinVisit: {
-      lines: [
+    "elinVisit": {
+      "lines": [
         "Elin stampt de sneeuw van haar laarzen en doet het lampje aan alsof het de normaalste zaak van de wereld is. Voor haar is het dat ook.",
-        'Ze geeft je je pillen en een glas water, en praat over het weer terwijl je ze inneemt.',
-        '“Mee naar de winkel? Frisse lucht. Tien minuten.”',
+        "Ze geeft je je tabletten en een glas water, en praat over het weer terwijl je ze inneemt. Over het weer valt hier altijd iets te zeggen.",
+        "‘Ga je mee naar de winkel? Frisse lucht. Tien minuten.’",
+        "Eigenlijk wil je niet. Maar je trekt toch je jas aan, over je pyjama."
       ],
-      voices: [
-        { text: "Ze is aardig. Je kunt haar vertrouwen.", after: 1, tone: 'kind' },
-        { text: 'Gif.', after: 1, tone: 'cruel' },
+      "voices": [
+        {
+          "text": "Zij is aardig. Je kunt haar vertrouwen.",
+          "after": 1,
+          "tone": "kind"
+        }
       ],
-      end: 'Kleine, vaste routines helpen vaak meer dan grote gesprekken. De rest van de winter wacht in de app.',
+      "end": "Hier eindigt het voorproefje."
     },
-    askLanterns: {
-      lines: [
-        '“Wat moet ik doen?” fluister je.',
-        'De Lanterns zoemen en flikkeren en overleggen ergens net achter je linkeroor.',
-        '“Doe de deur open,” zeggen ze uiteindelijk. “Zij staat aan jouw kant.”',
+    "askAliens": {
+      "lines": [
+        "“Wat moet ik doen?” fluister je.",
+        "De vriendelijke aliens overleggen ergens net achter je linkeroor. Ze nemen altijd de tijd. Ze doen er heel plechtig over.",
+        "Elin klopt nog een keer. Je staat op."
       ],
-      voices: [
-        { text: 'Doe de deur open.', after: 2, tone: 'kind' },
-        { text: "Ze liegen tegen je. Iedereen liegt.", after: 2, tone: 'cruel' },
+      "voices": [
+        {
+          "text": "Doe de deur open. Zij staat aan jouw kant.",
+          "after": 1,
+          "tone": "kind"
+        },
+        {
+          "text": "Doe de deur niet open.",
+          "after": 2,
+          "tone": "cruel"
+        }
       ],
-      end: 'Niet elke stem is wreed. Sommige houden je op de been. De rest van de winter wacht in de app.',
+      "choices": [
+        {
+          "text": "Laat Elin binnen",
+          "to": "elinVisit"
+        }
+      ]
     },
-    hide: {
-      lines: [
-        'Je trekt de deken over je hoofd en blijft stil liggen.',
-        'Elin klopt nog eens en roept zachtjes je naam. Dan gaan haar voetstappen weer de trap af.',
-        'Er komt een bericht binnen: “Ik probeer het na de lunch nog eens. Neem je medicijnen. Je doet ertoe.”',
-        "De donkere zijn tevreden. Ze zeggen dat je gewonnen hebt. Het voelt niet als winnen.",
+    "hide": {
+      "lines": [
+        "Je trekt het dekbed over je hoofd en houdt je stil.",
+        "Elin klopt nog een keer en roept zacht je naam. Dan gaan haar voetstappen de trap weer af.",
+        "Er komt een berichtje binnen: ‘Ik probeer het na de lunch nog eens. Neem je tabletten. Je doet ertoe.’",
+        "De duivels zijn tevreden. Ze zeggen dat je gewonnen hebt. Zo voelt het niet."
       ],
-      voices: [
-        { text: 'Goed. Blijf hier.', after: 0, tone: 'cruel' },
-        { text: 'Niemand hoeft je te zien.', after: 2, tone: 'cruel' },
+      "voices": [
+        {
+          "text": "Goed zo. Blijf hier.",
+          "after": 0,
+          "tone": "cruel"
+        }
       ],
-      end: "Elin duwt de deur niet open. Ze komt later terug. Volharding zonder druk houdt het vertrouwen intact. De rest van de winter wacht in de app.",
-    },
+      "end": "Hier eindigt het voorproefje."
+    }
   };
 
   const demo = document.getElementById('demo');
